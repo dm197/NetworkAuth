@@ -93,7 +93,7 @@ func GetDefaultAppConfig() *AppConfig {
 		Server: ServerConfig{
 			Host:             "0.0.0.0",
 			Port:             8080,
-			Dist:             "",
+			Dist:             "frontend/dist",
 			DevMode:          false,
 			AccessLog:        true,
 			CorsAllowOrigins: []string{},
