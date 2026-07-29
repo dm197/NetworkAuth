@@ -1,6 +1,7 @@
 # NetworkAuth（网络授权服务）
 
 网络授权服务 (NetworkAuth) 是一个专注于应用鉴权、接口管理和动态逻辑分发的后端系统。它基于 Go 语言开发，提供应用程序管理、API接口管理、变量管理、用户认证等核心服务。
+本项目基于https://github.com/skyle1995/NetworkAuth 二次开发 演示网站http://1.94.135.249:8080/ 演示账号：admin 演示密码：123456
 
 ## 功能特性
 
@@ -72,8 +73,7 @@ NetworkAuth/
    ```bash
    # Windows
    ./NetworkAuth.exe server
-
-   # 或者双击 start.bat 启动
+   # 或者双击发行包中的 start.bat 启动
 
    # Linux
    chmod +x NetworkAuth
