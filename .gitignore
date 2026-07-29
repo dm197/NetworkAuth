@@ -1,0 +1,65 @@
+# 编译后的二进制文件
+NetworkAuth
+NetworkAuth.exe
+
+# 数据库文件
+*.db
+*.db-shm
+*.db-wal
+
+# 配置文件 (包含敏感信息)
+config.json
+
+# 日志文件（仅忽略项目根目录的运行时日志，避免误伤 frontend/src/views/admin/logs 等源码）
+/logs/
+*.log
+
+# 前端工程源码已纳入同仓维护（仅忽略依赖/环境/产物）
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/.turbo/
+frontend/coverage/
+frontend/.pnpm-store/
+frontend/.eslintcache
+frontend/.env.local
+frontend/.env.*.local
+# frontend/go.mod 是编译修复用文件，不需要开源
+frontend/go.mod
+
+# 损坏目录（文件系统级损坏，无法删除，仅本地存在）
+frontend/dist_*/
+
+# C# SDK 客户端编译产物
+client-sdk-test/ui-client/bin/
+client-sdk-test/ui-client/obj/
+C# SDK/bin/
+C# SDK/obj/
+client-sdk-test/bin/
+client-sdk-test/obj/
+
+# 编译输出目录
+dist/
+
+# 原版参考代码（不开源）
+NetworkAuth原版/
+
+# 升级/迁移临时缓存目录
+更新内容/
+
+# IDE 和编辑器
+.vscode/
+!.vscode/launch.json
+.idea/
+
+# 操作系统
+.DS_Store
+
+# 依赖和包管理
+vendor/
+node_modules/
+.pnpm-store
+
+# 屏蔽构建的前端产物
+public/dist/
+public/dist/**

@@ -1,0 +1,285 @@
+# NetworkAuth（网络授权服务）
+
+网络授权服务 (NetworkAuth) 是一个专注于应用鉴权、接口管理和动态逻辑分发的后端系统。它基于 Go 语言开发，提供应用程序管理、API接口管理、变量管理、用户认证等核心服务。
+
+## 功能特性
+
+### 🚀 核心功能
+- **应用管理**: 支持应用的增删改查、版本管理、状态控制、密钥管理
+- **API接口管理**: 支持多种加密算法的API接口配置（AES-256-GCM、ChaCha20-Poly1305等）
+- **变量管理**: 独立的变量系统，支持变量的增删改查和别名管理
+- **函数管理**: 支持自定义函数代码管理，可绑定特定应用或全局使用
+- **用户管理**: 完整的用户认证和权限管理系统
+- **系统设置**: 灵活的系统配置和参数管理
+- **系统初始化**: 提供引导式的数据表初始化和默认设置注入
+- **日志审计**: 详细的登录日志和操作日志记录，保障系统安全
+
+### 🔧 技术特性
+- **RESTful API**: 标准的 REST API 接口设计
+- **JWT 认证**: 基于 JWT 的安全认证机制
+- **多种加密算法**: 支持 AES-256-GCM、ChaCha20-Poly1305 等现代 AEAD 认证加密方式
+- **数据库支持**: 兼容 MySQL 和 SQLite 数据库 (通过 GORM)
+- **Redis 缓存**: 集成 Redis 缓存提升性能（可选）
+- **日志系统**: 完整的日志记录和管理，支持日志切割 (Logrus + Lumberjack)
+- **配置管理**: 基于 Viper 的灵活配置系统
+- **命令行工具**: 基于 Cobra 的强悍 CLI 管理工具
+
+## 技术栈
+
+- **语言**: Go 1.25.0
+- **Web 框架**: Gin 
+- **数据库 ORM**: GORM
+- **缓存**: Redis（可选）
+- **认证**: JWT + 验证码
+- **日志**: Logrus + Lumberjack
+- **配置管理**: Viper
+- **命令行**: Cobra
+- **加密**: 自定义加密工具包
+
+## 项目结构
+
+```
+NetworkAuth/
+├── cmd/                    # Cobra 命令行工具定义
+├── config/                 # 配置文件模型与校验逻辑
+├── constants/              # 全局常量定义 (版本号、状态码等)
+├── controllers/            # 控制器层 (处理 HTTP 请求)
+├── database/               # 数据库连接、迁移与默认数据填充
+├── middleware/             # Gin 中间件 (日志、认证、维护模式等)
+├── models/                 # GORM 数据模型定义
+├── server/                 # HTTP 服务器路由注册
+├── services/               # 核心业务逻辑层
+├── utils/                  # 通用工具函数 (加密、日志、时间等)
+└── main.go                 # 项目入口
+```
+
+## 快速开始
+
+### 方式一：下载发行版（推荐，无需编译环境）
+
+1. **下载发行包**
+
+   从 [Releases](../../releases) 页面下载对应平台的压缩包：
+   - Windows: `NetworkAuth-windows-amd64-v*.zip`
+   - Linux: `NetworkAuth-linux-amd64-v*.zip`
+
+2. **解压并配置**
+
+   ```bash
+   # Windows / Linux 通用
+   解压压缩包到任意目录
+   复制 config.example.json 为 config.json
+   根据需要修改 config.json 中的配置（端口、数据库等）
+   ```
+
+3. **运行**
+
+   ```bash
+   # Windows
+   NetworkAuth.exe server
+
+   # Linux
+   chmod +x NetworkAuth
+   ./NetworkAuth server
+   ```
+
+4. **访问**
+
+   打开浏览器访问 `http://localhost:8080`，首次运行会进入安装引导页面。
+
+> 发行包已预编译前端和后端，无需安装 Go、Node.js 等开发环境。
+
+### 方式二：从源码构建（开发者）
+
+#### 环境要求
+
+- Go 1.25.0 或更高版本
+- Node.js 20+ 和 pnpm 9+
+- MySQL 5.7+ 或 SQLite 3
+- Redis (可选)
+
+#### 构建步骤
+
+1. **克隆项目**
+   ```bash
+   git clone https://github.com/skyle1995/NetworkAuth.git
+   cd NetworkAuth
+   ```
+
+2. **构建前端**
+   ```bash
+   cd frontend
+   pnpm install
+   pnpm build
+   cd ..
+   ```
+
+3. **编译后端**
+   ```bash
+   go build -o NetworkAuth.exe .     # Windows
+   go build -o NetworkAuth .         # Linux
+   ```
+
+4. **运行**
+   ```bash
+   ./NetworkAuth server
+   ```
+
+### 命令行工具
+
+项目基于 Cobra CLI 框架，提供了丰富的命令行工具：
+
+```bash
+# 查看帮助信息
+./NetworkAuth --help
+
+# 启动服务器
+./NetworkAuth server
+
+# 指定配置文件启动
+./NetworkAuth --config ./config.json server
+
+# 指定端口启动 (覆盖配置文件)
+./NetworkAuth server -p 8080
+```
+
+## 部署
+
+### Docker 部署
+
+```bash
+# 构建镜像
+docker build -t networkauth .
+
+# 运行容器
+docker run -d -p 8080:8080 networkauth
+```
+
+### 生产环境部署
+
+1. 下载发行版或编译生产版本。
+2. 准备配置文件（参考 `config.example.json`）。
+3. 使用进程管理工具（如 systemd 或 supervisor）管理后端服务进程。
+
+---
+
+## Git 版本发布（Tag）
+
+本项目的发布通常以 Tag 为触发点（例如在 CI/CD 中自动构建并创建 Release）。建议使用语义化版本号（SemVer），并统一以 `v` 前缀命名，例如 `v1.2.3`。
+
+### 发布一个 Tag 版本
+
+```bash
+# 0) 同步远端 Tag（推荐）
+#    目的：避免本地残留 Tag（远端已删除）被误推回去并触发工作流
+#    Git 版本需支持 --prune-tags（不支持时看下方兼容方案）
+git fetch origin --tags --prune --prune-tags
+
+# 1) 确保代码已提交且工作区干净
+git status
+
+# 2) 确认远端不存在同名 Tag（避免误复用）
+git ls-remote --tags origin v1.2.3
+
+# 3) 创建“附注（annotated）”Tag（推荐）
+git tag -a v1.2.3 -m "release: v1.2.3"
+
+# 4) 推送 Tag 到远端（推荐：仅推送本次发布的 Tag）
+git push origin v1.2.3
+```
+
+注意：不建议直接使用 `git push origin --tags`。如果远端曾删除某些 Tag，但本地仍保留，这条命令会把这些 Tag 重新推送回远端，从而可能再次触发 Release/工作流。
+
+如你的 Git 不支持 `--prune-tags`，可用“清空本地 Tag → 重新从远端拉取 Tag”的方式确保对齐后再发布：
+
+```bash
+git tag -l | xargs -n 1 git tag -d
+git fetch origin --tags
+```
+
+```powershell
+git tag | ForEach-Object { git tag -d $_ }
+git fetch origin --tags
+```
+
+### 重新发布同名 Tag 版本（修正打错的 Tag）
+
+同名 Tag 一般不建议复用；如确需修正（例如 Tag 指向了错误提交），请先删除远端 Tag，再重新创建并推送。
+
+```bash
+# 假设要修正的 Tag 为 v1.2.3
+
+# 1) 删除本地 Tag
+git tag -d v1.2.3
+
+# 2) 删除远端 Tag
+git push origin --delete v1.2.3
+
+# 3) 在正确的提交上重建 Tag（<commit> 可省略，默认当前 HEAD）
+git tag -a v1.2.3 <commit> -m "release: v1.2.3"
+
+# 4) 重新推送到远端
+git push origin v1.2.3
+```
+
+如果远端已基于该 Tag 生成了 Release（例如 Gitea/GitHub Release），通常也需要同步删除并重新创建对应 Release，避免附件与版本信息不一致。
+
+---
+
+## CI/CD Secrets 配置
+
+以下变量需在仓库 **Settings → Actions → Secrets** 中配置。
+
+### 必选（缺一不可）
+
+| Secret 名称 | 说明 |
+|---|---|
+| `RELEASE_TOKEN` | Gitea 访问令牌，权限需包含 `repo`。用于自动创建 Release 并上传附件 |
+
+### 对象存储上传（可选，未配置则跳过）
+
+以下凭据需在 **Settings → Actions → Secrets** 中配置，其余配置项在 **Settings → Actions → Variables** 中配置。
+
+#### 腾讯云 COS
+
+**Secrets（凭据）**
+
+| Secret 名称 | 必填 | 说明 |
+|---|---|---|
+| `COS_SECRET_ID` | 是 | API 密钥 SecretId |
+| `COS_SECRET_KEY` | 是 | API 密钥 SecretKey |
+
+**Variables（配置）**
+
+| Variable 名称 | 必填 | 说明 |
+|---|---|---|
+| `COS_BUCKET` | 是 | 存储桶名称（不含 AppId 后缀） |
+| `COS_REGION` | 是 | 地域，如 `ap-guangzhou` |
+| `COS_UPLOAD_PATH` | 否 | 上传路径前缀，如 `releases`；留空则放桶根目录 |
+| `COS_CLEAR_BEFORE_UPLOAD` | 否 | 上传前清空目标路径；默认 `false`，设为 `true` 启用 |
+
+#### 阿里云 OSS
+
+**Secrets（凭据）**
+
+| Secret 名称 | 必填 | 说明 |
+|---|---|---|
+| `OSS_ACCESS_KEY_ID` | 是 | RAM 用户 AccessKey ID |
+| `OSS_ACCESS_KEY_SECRET` | 是 | RAM 用户 AccessKey Secret |
+
+**Variables（配置）**
+
+| Variable 名称 | 必填 | 说明 |
+|---|---|---|
+| `OSS_BUCKET` | 是 | Bucket 名称 |
+| `OSS_ENDPOINT` | 是 | Endpoint，如 `oss-cn-hangzhou.aliyuncs.com` |
+| `OSS_UPLOAD_PATH` | 否 | 上传路径前缀，同上 |
+| `OSS_CLEAR_BEFORE_UPLOAD` | 否 | 上传前清空目标路径；默认 `false`，设为 `true` 启用 |
+
+> **优先级**：COS > OSS。两类同时配置时仅使用 COS。全部未配置则跳过存储上传（Release 仍正常创建）。
+
+---
+
+## 许可证
+
+本项目采用 MIT 许可证 - 查看 [LICENSE](LICENSE) 文件了解详情。
