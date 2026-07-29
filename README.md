@@ -63,20 +63,17 @@ NetworkAuth/
    - Windows: `NetworkAuth-windows-amd64-v*.zip`
    - Linux: `NetworkAuth-linux-amd64-v*.zip`
 
-2. **解压并配置**
+2. **解压**
 
-   ```bash
-   # Windows / Linux 通用
-   解压压缩包到任意目录
-   复制 config.example.json 为 config.json
-   根据需要修改 config.json 中的配置（端口、数据库等）
-   ```
+   解压压缩包到任意目录。
 
 3. **运行**
 
    ```bash
    # Windows
-   NetworkAuth.exe server
+   ./NetworkAuth.exe server
+
+   # 或者双击 start.bat 启动
 
    # Linux
    chmod +x NetworkAuth
@@ -86,6 +83,8 @@ NetworkAuth/
 4. **访问**
 
    打开浏览器访问 `http://localhost:8080`，首次运行会进入安装引导页面。
+
+> 首次运行会自动生成 `config.json` 默认配置，无需手动创建。如需修改端口或数据库，编辑 `config.json` 后重启即可。
 
 > 发行包已预编译前端和后端，无需安装 Go、Node.js 等开发环境。
 
